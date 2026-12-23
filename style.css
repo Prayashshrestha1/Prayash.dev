@@ -1,0 +1,52 @@
+:root{color-scheme:dark}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+/* Layout: welcome cover, then a centred 3D character flanked by name and role, then sections. Dark only, by choice. */
+:root{--bg:#0a0e17;--card:#131a28;--ink:#eef4fa;--muted:#93a1b5;--teal:#5eead4;--pink:#f472b6;--body:"Geist",system-ui,sans-serif;--hand:"Caveat",cursive;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--body)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:4px}
+.cover{position:fixed;inset:0;z-index:20;overflow:auto;display:grid;place-items:center;text-align:center;padding-top:env(safe-area-inset-top,0px);background:radial-gradient(circle at 50% 110%,#14505299,transparent 60%),radial-gradient(circle at 90% 0%,#5b1f4a88,transparent 45%),var(--bg)}
+.hi{font:600 3.6rem/1 var(--hand);color:var(--teal);margin:0}
+h1{font:300 clamp(1.5rem,6vw,2.4rem)/1.3 var(--body);margin:8px 0 40px}
+h1 strong{display:block;font:800 clamp(2.6rem,12vw,6.5rem)/1.1 var(--body);letter-spacing:-.04em;background:linear-gradient(90deg,var(--teal),#a5b4fc,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.enter{display:inline-block;border:1px solid var(--teal);border-radius:99px;padding:13px 28px;font-weight:600}
+.enter:hover{background:var(--teal);color:var(--bg)}
+html.locked{overflow:hidden}
+#wipe{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:linear-gradient(135deg,var(--teal),#a5b4fc,var(--pink));color:var(--bg);font:800 clamp(2.4rem,11vw,6rem)/1 var(--body);letter-spacing:-.03em}
+#wipe span{display:inline-block;white-space:pre}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-block:18px;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+nav div{display:flex;gap:20px}
+.hero{display:grid;grid-template-columns:1fr minmax(0,1.5fr) 1fr;grid-template-areas:"name stage role";align-items:center;min-height:560px}
+.name{grid-area:name}.role{grid-area:role;text-align:right}
+.hero p{margin:0;color:var(--teal);font-weight:400}
+.big{display:block;font:600 clamp(1.8rem,4.2vw,3rem)/1.1 var(--body);text-transform:uppercase;color:var(--ink)}
+#word{transition:opacity .3s,transform .3s}
+#word.out{opacity:0;transform:translateY(-12px)}
+#stage{grid-area:stage;height:540px;min-width:0;position:relative;background:radial-gradient(ellipse at 50% 65%,#2dd4bf2e,transparent 65%)}
+#stage canvas{display:block}
+#fallback{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--muted)}
+@media (max-width:720px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"stage stage" "name role";min-height:0;row-gap:8px}#stage{height:390px}.big{font-size:1.6rem}}
+section{padding-block:72px 0}
+h2{font:400 clamp(2.1rem,8vw,3.4rem)/1.2 "Righteous",var(--body);letter-spacing:.02em;margin:0 0 20px;color:var(--teal)}
+.lead{font-size:1.25rem;max-width:60ch}
+.ph{color:var(--muted);border-bottom:1px dashed var(--pink)}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+figure{margin:0}
+.slot{aspect-ratio:4/5;border-radius:18px;display:grid;place-items:center;text-align:center;padding:16px;border:1px solid #5eead455;background:linear-gradient(160deg,var(--card),#123238);color:var(--muted)}
+figure:nth-child(2) .slot{background:linear-gradient(160deg,var(--card),#3a1c38)}
+h2.me{font:400 clamp(3.2rem,15vw,6rem)/1.2 "Pacifico",var(--hand);text-align:center;color:var(--teal);text-shadow:0 0 24px #5eead466,3px 3px 0 #f472b6;transform:rotate(-4deg);margin-bottom:32px}
+.project{display:block;border-top:1px solid #ffffff1f;padding:24px 0}
+.project h3{margin:0;font-weight:600;font-size:1.4rem}
+.project p{margin:4px 0 0}
+footer{padding-block:80px 48px}
+footer p{margin:6px 0;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#word{transition:none}}
+img.slot{display:block;width:100%;height:auto;padding:0;object-fit:cover}
+#work h3{font:400 1.6rem/1.3 "Bungee",var(--body);color:var(--pink)}
+.photos{display:flex;flex-wrap:wrap;justify-content:center}
+.photos figure{flex:0 1 300px}
